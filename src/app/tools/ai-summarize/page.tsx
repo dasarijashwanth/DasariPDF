@@ -266,26 +266,41 @@ ${text}
       }
     >
       <div className="space-y-6">
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
-          <Settings className="w-4 h-4 text-teal-600" />
-          <h3 className="text-base font-bold text-slate-900">AI Options</h3>
-        </div>
+        <h3 className="text-base font-bold text-slate-900">Summary Options</h3>
+
+        {/* Fallback API key field */}
+        {needsApiKey && (
+          <div className="rounded-xl border border-indigo-150 bg-indigo-50/50 p-4 space-y-2.5">
+            <span className="font-bold text-indigo-900 block text-xs">Enter Gemini API Key</span>
+            <p className="text-[10px] text-indigo-700 leading-normal">
+              No API key was found on the server environment. Paste your Google API Key below to run Summaries client-side:
+            </p>
+            <input
+              type="password"
+              placeholder="Google API Key (starts with AIza...)"
+              value={localApiKey}
+              onChange={(e) => saveLocalKey(e.target.value)}
+              className="w-full rounded-lg border border-slate-200 p-2 text-[11px] focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            />
+          </div>
+        )}
 
         {!file ? (
           <div className="rounded-xl bg-slate-50 p-4 border border-slate-200 text-center text-xs text-slate-500">
-            Upload a document to configure AI parameters.
+            Upload a file to begin summarizing.
           </div>
         ) : (
           <div className="space-y-4 text-xs">
-            {/* Detail depth */}
-            <div className="space-y-1.5">
-              <label className="font-bold text-slate-700">Summary Detail</label>
-              <div className="grid grid-cols-3 gap-1">
+            {/* Detail selection */}
+            <div className="space-y-2">
+              <span className="font-bold text-slate-700 block">Detail Level</span>
+              <div className="grid grid-cols-3 gap-2">
                 {(["SHORT", "MEDIUM", "DETAILED"] as const).map((dl) => (
                   <button
                     key={dl}
                     onClick={() => setDetailLevel(dl)}
-                    className={`py-2 rounded-lg font-bold border transition-all ${
+                    disabled={loading}
+                    className={`py-2 px-1 rounded-lg border font-bold text-center capitalize transition-all ${
                       detailLevel === dl
                         ? "border-indigo-500 bg-indigo-50 text-indigo-700 font-extrabold"
                         : "border-slate-200 bg-white hover:bg-slate-50 text-slate-650"
@@ -306,22 +321,6 @@ ${text}
                 <Brain className="w-4 h-4" />
                 {loading ? "Summarizing..." : "Summarize Document"}
               </button>
-            </div>
-          </div>
-        )}
-
-        {/* Progress indicator */}
-        {loading && (
-          <div className="space-y-1.5">
-            <div className="w-full bg-slate-100 rounded-full h-2 dark:bg-slate-200 overflow-hidden">
-              <div
-                className="bg-indigo-650 h-2 rounded-full transition-all duration-300 animate-pulse"
-                style={{ width: `${progress}%` }}
-              ></div>
-            </div>
-            <div className="flex justify-between text-[10px] text-slate-400 font-medium">
-              <span>{progressText}</span>
-              <span>{progress}%</span>
             </div>
           </div>
         )}
