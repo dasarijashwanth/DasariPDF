@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  /* Design Tokens (Refined Palette for Competence & Precision) */
+  --background: #f8fafc;     /* Clean neutral-slate canvas */
+  --foreground: #0f172a;     /* Deep charcoal text */
+  
+  --primary: #0d6e6a;        /* Deep Steel Teal */
+  --primary-hover: #0a524f;  /* Quiet dark teal hover */
+  --primary-light: #f0fdfa;  /* Cool Muted Sage background */
+  
+  --accent: #c25e00;         /* Warm metallic Copper Orange */
+  --accent-hover: #9c4c00;   /* Muted copper hover */
+  
+  --card-bg: #ffffff;
+  --border-color: #cbd5e1;   /* Crisp Slate Border */
+  
+  /* Transition Easing */
+  --ease-mechanical: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary-teal: var(--primary);
+  --color-primary-teal-hover: var(--primary-hover);
+  --color-primary-teal-light: var(--primary-light);
+  --color-accent-orange: var(--accent);
+  --color-accent-orange-hover: var(--accent-hover);
+  --color-card-bg: var(--card-bg);
+  --color-border-color: var(--border-color);
+  
+  /* Core Overrides so existing classes adopt the refined palette automatically */
+  --color-teal-50: var(--primary-light);
+  --color-teal-600: var(--primary);
+  --color-teal-700: var(--primary-hover);
+  --color-emerald-50: var(--primary-light);
+  --color-emerald-600: var(--primary);
+  --color-emerald-700: var(--primary-hover);
+  --color-orange-500: var(--accent);
+  --color-orange-600: var(--accent-hover);
+  
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  
+  /* Custom Easing */
+  --ease-mechanical: var(--ease-mechanical);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-y: scroll;
+}
+
+/* Unified Headings Typography */
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-display);
+}
+
+/* Mechanical Transition Utility */
+.transition-mechanical {
+  transition-property: all;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-mechanical);
+}
+
+/* Reduced Motion Fallback overrides */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Precise Custom Focus States (Keyboard Access) */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Signature "Document Press" Animations */
+@keyframes press-shuttle {
+  0% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+}
+
+@keyframes metal-clamp {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleY(0.75);
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes stamp-seal {
+  0% {
+    transform: scale(3) rotate(-15deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.9) rotate(-8deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1) rotate(-5deg);
+    opacity: 1;
+  }
+}
+
+/* CSS Helpers for Press Components */
+.press-die {
+  animation: metal-clamp 1.5s infinite ease-in-out;
+}
+
+.press-seal-animation {
+  animation: stamp-seal 0.4s var(--ease-mechanical) forwards;
+}
+
+.doc-sheet-loading {
+  animation: press-shuttle 2s infinite linear;
+}
